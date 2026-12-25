@@ -98,143 +98,155 @@ class _HomeScreenState extends State<HomeScreen> {
                  ],
                ),
               ),
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      Image.asset(
-                        height: 200,
-                        width: double.infinity,
-                        "assets/images/images.jpeg",
-                        fit: BoxFit.fill,
-                      ),
-                      SizedBox(
-                        height: 16,
-                      ),
-                      GestureDetector(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (context) => AccessCodeScreen()),
-                          );
-                        },
-                        child: Container(
-                          margin: EdgeInsets.symmetric(horizontal: 16),
-                          padding: EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          child: Column(
-                            children: [
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    "YOUR GYM ACCESS CODE",
-                                    style: TextStyle(
-                                      color: Colors.teal,
-                                      fontWeight: FontWeight.normal,
-                                    ),
-                                  ),
-                                  Text(
-                                    "Tap to enlarge",
-                                    style: TextStyle(
-                                      color: Colors.teal,
-                                      fontWeight: FontWeight.normal,
-                                      fontStyle: FontStyle.normal,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              SizedBox(
-                                height: 20,
-                              ),
-                              QrImageView(
-                                data: "SHAPZ-MEMBER-12345",
-                                size: 180,
-                              ),
-                              SizedBox(
-                                height: 16,
-                              ),
-                              GestureDetector(
-                                onTap: (){
-                                  setState(() {
-                                    isBright = !isBright;
-                                  });
-                                  if (isBright){
-                                    ScreenBrightness.instance.setApplicationScreenBrightness(1.0);
-                                  }
-                                  else {
-                                    ScreenBrightness.instance.resetApplicationScreenBrightness();
-                                  }
-                                },
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
+              Expanded(                      //Expanded
+                child: TabBarView(
+                  children: [SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Image.asset(
+                          height: 200,
+                          width: double.infinity,
+                          "assets/images/images.jpeg",
+                          fit: BoxFit.fill,
+                        ),
+                        SizedBox(
+                          height: 16,
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (context) => AccessCodeScreen()),
+                            );
+                          },
+                          child: Container(
+                            margin: EdgeInsets.symmetric(horizontal: 16),
+                            padding: EdgeInsets.all(20),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            child: Column(
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Icon(
-                                      isBright ? Icons.dark_mode_outlined
-                                          : Icons.light_mode_outlined,
-                                    ),
-                                    SizedBox(
-                                      width: 6,
+                                    Text(
+                                      "YOUR GYM ACCESS CODE",
+                                      style: TextStyle(
+                                        color: Colors.teal,
+                                        fontWeight: FontWeight.normal,
+                                      ),
                                     ),
                                     Text(
-                                      isBright ? "Tap to Darken" : "Tap to brighten for scanning",
+                                      "Tap to enlarge",
+                                      style: TextStyle(
+                                        color: Colors.teal,
+                                        fontWeight: FontWeight.normal,
+                                        fontStyle: FontStyle.normal,
+                                      ),
                                     ),
                                   ],
                                 ),
-                              ),
-                              SizedBox(
-                                height: 16,
-                              ),
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: Container(
-                                      padding: EdgeInsets.symmetric(
-                                          vertical: 14
+                                SizedBox(
+                                  height: 20,
+                                ),
+                                QrImageView(
+                                  data: "SHAPZ-MEMBER-12345",
+                                  size: 150,
+                                ),
+                                SizedBox(
+                                  height: 16,
+                                ),
+                                GestureDetector(
+                                  onTap: (){
+                                    setState(() {
+                                      isBright = !isBright;
+                                    });
+                                    if (isBright){
+                                      ScreenBrightness.instance.setApplicationScreenBrightness(1.0);
+                                    }
+                                    else {
+                                      ScreenBrightness.instance.resetApplicationScreenBrightness();
+                                    }
+                                  },
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(
+                                        isBright ? Icons.dark_mode_outlined
+                                            : Icons.light_mode_outlined,
                                       ),
-                                      alignment: Alignment.center,
-                                      decoration: BoxDecoration(
-                                        color: Colors.teal.shade100,
-                                        borderRadius: BorderRadius.circular(30),
+                                      SizedBox(
+                                        width: 6,
                                       ),
-                                      child: Text(
-                                        showCode ? "34879265":"* * * * * * * * * * *",
-                                        style: TextStyle(
-                                            color: Colors.teal,
-                                            fontSize: 20,
+                                      Text(
+                                        isBright ? "Tap to Darken" : "Tap to brighten for scanning",
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: 16,
+                                ),
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Container(
+                                        padding: EdgeInsets.symmetric(
+                                            vertical: 5,
+                                        ),
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color: Colors.teal.shade100,
+                                          borderRadius: BorderRadius.circular(30),
+                                        ),
+                                        child: Text(
+                                          showCode ? "34879265":"* * * * * * * * * * *",
+                                          style: TextStyle(
+                                              color: Colors.teal,
+                                              fontSize: 20,
+                                          ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                  SizedBox(
-                                      width: 12
-                                  ),
-                                  IconButton(
-                                      onPressed: (){
-                                        setState(() {
-                                          showCode = !showCode;
-                                        });
-                                      },
-                                    icon:
-                                  Icon(
-                                    showCode ?
-                                    Icons.visibility_outlined:
-                                        Icons.visibility_off_outlined,
-                                    color: Colors.grey,
-                                    size: 15,
-                                  ),
-                                  ),
-                                ],
-                              ),
-                            ],
+                                    SizedBox(
+                                        width: 4,
+                                    ),
+                                    IconButton(
+                                        constraints: BoxConstraints(),
+                                        onPressed: (){
+                                          setState(() {
+                                            showCode = !showCode;
+                                          });
+                                        },
+                                      icon:
+                                    Icon(
+                                      showCode ?
+                                      Icons.visibility_outlined:
+                                          Icons.visibility_off_outlined,
+                                      color: Colors.grey,
+                                      size: 15,
+                                    ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                      )
-                    ],
+                      ],
+                    ),
                   ),
+
+                    // ===== Tab 2: Activity =====
+                    Center(
+                      child: Text(
+                        "Your activity will show here",
+                        style: TextStyle(fontSize: 18, color: Colors.grey),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -244,4 +256,3 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
-

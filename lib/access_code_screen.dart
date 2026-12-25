@@ -1,6 +1,9 @@
+import 'dart:async';
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:screen_brightness/screen_brightness.dart';
+import 'package:still_getting/how_to_use_screen.dart';
 
 class AccessCodeScreen extends StatefulWidget {
   const AccessCodeScreen({super.key});
@@ -10,61 +13,181 @@ class AccessCodeScreen extends StatefulWidget {
 }
 
 class _AccessCodeScreenState extends State<AccessCodeScreen> {
+  bool showPin = false;
+  String code = "SHAPZ-00000000";
+  double progress = 0.0;
+  Timer? timer;
+
   @override
-  void initState(){
+  void initState() {
     super.initState();
     ScreenBrightness.instance.setApplicationScreenBrightness(1.0);
-    checkBrightness();
+    makeNewCode();
+    timer = Timer.periodic(Duration(seconds: 1), (t) {
+      setState(() {
+        progress = progress + 1 / 30;
+        if (progress >= 1.0) {
+          progress = 0.0;
+          makeNewCode();
+        }
+      });
+    });
   }
+
   @override
-  void dispose (){
+  void dispose() {
+    timer?.cancel();
     ScreenBrightness.instance.resetApplicationScreenBrightness();
     super.dispose();
   }
-  void checkBrightness()async{
-    final level = await ScreenBrightness.instance.application;
-    print("Brightness is now: $level");
+
+  void makeNewCode() {
+    final random = Random();
+    code = "SHAPZ-${10000000 + random.nextInt(90000000)}";
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.grey.shade100,
       body: SafeArea(
-          child: Column(
-            children: [
-              Align(
-                alignment: Alignment.topRight,
-                child: IconButton(
-                  icon: Icon(Icons.close),
-                    onPressed: () => Navigator.pop(context),
-                ),
+        child: Column(
+          children: [
+            // Close (X) button
+            Align(
+              alignment: Alignment.topRight,
+              child: IconButton(
+                icon: Icon(Icons.close),
+                onPressed: () => Navigator.pop(context),
               ),
-              SizedBox(
-                height: 20,
-              ),
-              QrImageView(
-                  data: "SHAPZ-MEMBER-12345",
+            ),
+            SizedBox(height: 20),
+
+            // QR code
+            QrImageView(
+              data: code,
               size: 250,
-              ),
-              SizedBox(
-                height: 24,
-              ),
-              Text(
-                "Your Gym Access Code!",
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
+            ),
+            SizedBox(height: 24),
+
+            // Loading bar
+            SizedBox(
+              width: 250,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: LinearProgressIndicator(
+                  value: progress,
+                  minHeight: 6,
+                  color: Colors.teal,
+                  backgroundColor: Colors.teal.shade100,
                 ),
               ),
-              SizedBox(
-                height: 8,
+            ),
+            SizedBox(height: 40),
+
+            // Title and subtitle
+            Text(
+              "Your Gym Access Code!",
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 8),
+            Text(
+              "Use the above code to enter the gym ",
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 20),
+
+            // How to use button
+            OutlinedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => HowToUseScreen()),
+                );
+              },
+              child: Text(
+                "How to use",
+                style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black),
               ),
-              Text(
-                "Use the above code to emter the gym"
+            ),
+
+            Spacer(),
+
+            // PIN reminder
+            Text(
+              "Pin Reminder",
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 12),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Container(
+                      padding: EdgeInsets.symmetric(vertical: 16),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: Colors.teal.shade100,
+                        borderRadius: BorderRadius.circular(30),
+                      ),
+                      child: Text(
+                        showPin ? "34879265" : "* * * * * * * *",
+                        style: TextStyle(color: Colors.teal, fontSize: 20),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 4),
+                  IconButton(
+                    padding: EdgeInsets.zero,
+                    constraints: BoxConstraints(),
+                    onPressed: () {
+                      setState(() {
+                        showPin = !showPin;
+                      });
+                    },
+                    icon: Icon(
+                      showPin ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                      color: Colors.grey,
+                      size: 24,
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+            SizedBox(height: 40),
+
+            // Close Gym Access button
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20),
+              child: GestureDetector(
+                onTap: () => Navigator.pop(context),
+                child: Container(
+                  height: 64,
+                  width: double.infinity,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(32),
+                    gradient: LinearGradient(
+                      colors: [Color(0xFF5ED6DC), Color(0xFF00706F)],
+                    ),
+                  ),
+                  child: Text(
+                    "Close Gym Access",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(height: 20),
+          ],
+        ),
       ),
     );
   }
 }
+
