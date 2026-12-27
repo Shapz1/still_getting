@@ -64,15 +64,22 @@ class _AccessCodeScreenState extends State<AccessCodeScreen> {
             SizedBox(height: 20),
 
             // QR code
-            QrImageView(
-              data: code,
-              size: 250,
+            Container(
+              padding: EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: QrImageView(
+                data: code,
+                size: 250,
+              ),
             ),
             SizedBox(height: 24),
 
             // Loading bar
             SizedBox(
-              width: 250,
+              width: 290,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(10),
                 child: LinearProgressIndicator(
