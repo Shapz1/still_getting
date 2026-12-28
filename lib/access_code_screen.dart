@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:screen_brightness/screen_brightness.dart';
@@ -23,14 +24,16 @@ class _AccessCodeScreenState extends State<AccessCodeScreen> {
     super.initState();
     ScreenBrightness.instance.setApplicationScreenBrightness(1.0);
     makeNewCode();
+    progress = (DateTime.now().second % 30) /30;
+
     timer = Timer.periodic(Duration(seconds: 1), (t) {
+      int seconds = DateTime.now().second % 30;
       setState(() {
-        progress = progress + 1 / 30;
-        if (progress >= 1.0) {
-          progress = 0.0;
-          makeNewCode();
-        }
+        progress = seconds / 30;
       });
+      if (seconds == 0) {
+        makeNewCode();
+      }
     });
   }
 
@@ -70,10 +73,7 @@ class _AccessCodeScreenState extends State<AccessCodeScreen> {
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: QrImageView(
-                data: code,
-                size: 250,
-              ),
+              child: QrImageView(data: code, size: 250),
             ),
             SizedBox(height: 24),
 
@@ -114,33 +114,40 @@ class _AccessCodeScreenState extends State<AccessCodeScreen> {
               },
               child: Text(
                 "How to use",
-                style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black),
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black,
+                ),
               ),
             ),
 
             Spacer(),
 
             // PIN reminder
-            Text(
-              "Pin Reminder",
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
+            Text("Pin Reminder", style: TextStyle(fontWeight: FontWeight.bold)),
             SizedBox(height: 12),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 20),
               child: Row(
                 children: [
                   Expanded(
-                    child: Container(
-                      padding: EdgeInsets.symmetric(vertical: 16),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: Colors.teal.shade100,
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                      child: Text(
-                        showPin ? "34879265" : "* * * * * * * *",
-                        style: TextStyle(color: Colors.teal, fontSize: 20),
+                    child: GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          showPin = !showPin;
+                        });
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(vertical: 16),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: Colors.teal.shade100,
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: Text(
+                          showPin ? "34879265" : "* * * * * * * *",
+                          style: TextStyle(color: Colors.teal, fontSize: 20),
+                        ),
                       ),
                     ),
                   ),
@@ -154,7 +161,9 @@ class _AccessCodeScreenState extends State<AccessCodeScreen> {
                       });
                     },
                     icon: Icon(
-                      showPin ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                      showPin
+                          ? Icons.visibility_off_outlined
+                          : Icons.visibility_outlined,
                       color: Colors.grey,
                       size: 24,
                     ),
@@ -197,4 +206,3 @@ class _AccessCodeScreenState extends State<AccessCodeScreen> {
     );
   }
 }
-
