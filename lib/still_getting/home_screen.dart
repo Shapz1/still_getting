@@ -439,6 +439,25 @@ class _HomeScreenState extends State<HomeScreen> {
   };
 
   // TODO: REPLACE WITH REAL BUSY-TIME DATA FOR EACH GYM BRANCH FROM THE SERVER
+ // GYM INFORMATION FOR EACH BRANCH
+  Map<String, Map<String, String>> gymInfo = {
+    "Shapz Fitness Arena Eket": {
+      "hours": "24 hours/day, 7 days a week",
+      "address": "Coming soon",
+      "phone": "Coming soon",
+    },
+    "Shapz Fitness Arena Ghana": {
+      "hours": "24 hours/day, 7 days a week",
+      "address": "Coming soon",
+      "phone": "Coming soon",
+    },
+    "Shapz Fitness Arena Abuja": {
+      "hours": "24 hours/day, 7 days a week",
+      "address": "Coming soon",
+      "phone": "Coming soon",
+    },
+  };
+  // TODO: PUT THE REAL ADDRESS AND PHONE FOR EACH BRANCH WHEN READY
 
   @override
   void initState() {
@@ -537,6 +556,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 Expanded(
                   //Expanded
                   child: TabBarView(
+                    physics: NeverScrollableScrollPhysics(),
                     children: [
                       SingleChildScrollView(
                         child: Column(
@@ -880,6 +900,62 @@ class _HomeScreenState extends State<HomeScreen> {
                                   ),
                                 ],
                               ),
+                            ),
+                            SizedBox(
+                              height: 16,
+                            ),
+                            //===== GYM INFORMATION =====
+                            Container(
+                              width: double.infinity,
+                              margin: EdgeInsets.symmetric(horizontal: 16),
+                              padding: EdgeInsets.all(20),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        "Gym Information",
+                                        style: TextStyle(
+                                          fontSize: 22,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      Icon(
+                                        Icons.info_outline,
+                                        color: Colors.teal,
+                                      ),
+                                    ],
+                                  ),
+                                  SizedBox(
+                                    height: 20
+                                  ),
+                                  Text(
+                                    "Opening Hours",
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    height: 6,
+                                  ),
+                                  Text(
+                                    gymInfo[myGym]?["hours"] ?? "",
+                                    style: TextStyle(
+                                      fontSize: 16
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(
+                              height: 16,
                             ),
                           ],
                         ),

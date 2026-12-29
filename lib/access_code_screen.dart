@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'dart:async';
 import 'dart:math';
 
@@ -51,156 +52,162 @@ class _AccessCodeScreenState extends State<AccessCodeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.grey.shade100,
-      body: SafeArea(
-        child: Column(
-          children: [
-            // Close (X) button
-            Align(
-              alignment: Alignment.topRight,
-              child: IconButton(
-                icon: Icon(Icons.close),
-                onPressed: () => Navigator.pop(context),
-              ),
-            ),
-            SizedBox(height: 20),
-
-            // QR code
-            Container(
-              padding: EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: QrImageView(data: code, size: 250),
-            ),
-            SizedBox(height: 24),
-
-            // Loading bar
-            SizedBox(
-              width: 290,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: LinearProgressIndicator(
-                  value: progress,
-                  minHeight: 6,
-                  color: Colors.teal,
-                  backgroundColor: Colors.teal.shade100,
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        backgroundColor: Colors.grey.shade100,
+        body: SafeArea(
+          child: Column(
+            children: [
+              // Close (X) button
+              Align(
+                alignment: Alignment.topRight,
+                child: IconButton(
+                  icon: Icon(Icons.close),
+                  onPressed: () => Navigator.pop(context),
                 ),
               ),
-            ),
-            SizedBox(height: 40),
+              SizedBox(height: 20),
 
-            // Title and subtitle
-            Text(
-              "Your Gym Access Code!",
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-            ),
-            SizedBox(height: 8),
-            Text(
-              "Use the above code to enter the gym ",
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
-            SizedBox(height: 20),
+              // QR code
+              Container(
+                padding: EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: QrImageView(data: code, size: 250),
+              ),
+              SizedBox(height: 24),
 
-            // How to use button
-            OutlinedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => HowToUseScreen()),
-                );
-              },
-              child: Text(
-                "How to use",
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black,
+              // Loading bar
+              SizedBox(
+                width: 290,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: LinearProgressIndicator(
+                    value: progress,
+                    minHeight: 6,
+                    color: Colors.teal,
+                    backgroundColor: Colors.teal.shade100,
+                  ),
                 ),
               ),
-            ),
+              SizedBox(height: 40),
 
-            Spacer(),
+              // Title and subtitle
+              Text(
+                "Your Gym Access Code!",
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 8),
+              Text(
+                "Use the above code to enter the gym ",
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 20),
 
-            // PIN reminder
-            Text("Pin Reminder", style: TextStyle(fontWeight: FontWeight.bold)),
-            SizedBox(height: 12),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () {
+              // How to use button
+              OutlinedButton(
+                onPressed: () {
+                  setState(() {
+                    showPin = false;
+                  });
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => HowToUseScreen()),
+                  );
+                },
+                child: Text(
+                  "How to use",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black,
+                  ),
+                ),
+              ),
+
+              Spacer(),
+
+              // PIN reminder
+              Text("Pin Reminder", style: TextStyle(fontWeight: FontWeight.bold)),
+              SizedBox(height: 12),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            showPin = !showPin;
+                          });
+                        },
+                        child: Container(
+                          padding: EdgeInsets.symmetric(vertical: 16),
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: Colors.teal.shade100,
+                            borderRadius: BorderRadius.circular(30),
+                          ),
+                          child: Text(
+                            showPin ? "34879265" : "* * * * * * * *",
+                            style: TextStyle(color: Colors.teal, fontSize: 20),
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 4),
+                    IconButton(
+                      padding: EdgeInsets.zero,
+                      constraints: BoxConstraints(),
+                      onPressed: () {
                         setState(() {
                           showPin = !showPin;
                         });
                       },
-                      child: Container(
-                        padding: EdgeInsets.symmetric(vertical: 16),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: Colors.teal.shade100,
-                          borderRadius: BorderRadius.circular(30),
-                        ),
-                        child: Text(
-                          showPin ? "34879265" : "* * * * * * * *",
-                          style: TextStyle(color: Colors.teal, fontSize: 20),
-                        ),
+                      icon: Icon(
+                        showPin
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
+                        color: Colors.grey,
+                        size: 24,
                       ),
                     ),
-                  ),
-                  SizedBox(width: 4),
-                  IconButton(
-                    padding: EdgeInsets.zero,
-                    constraints: BoxConstraints(),
-                    onPressed: () {
-                      setState(() {
-                        showPin = !showPin;
-                      });
-                    },
-                    icon: Icon(
-                      showPin
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined,
-                      color: Colors.grey,
-                      size: 24,
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            SizedBox(height: 40),
+              SizedBox(height: 40),
 
-            // Close Gym Access button
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20),
-              child: GestureDetector(
-                onTap: () => Navigator.pop(context),
-                child: Container(
-                  height: 64,
-                  width: double.infinity,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(32),
-                    gradient: LinearGradient(
-                      colors: [Color(0xFF5ED6DC), Color(0xFF00706F)],
+              // Close Gym Access button
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                child: GestureDetector(
+                  onTap: () => Navigator.pop(context),
+                  child: Container(
+                    height: 64,
+                    width: double.infinity,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(32),
+                      gradient: LinearGradient(
+                        colors: [Color(0xFF5ED6DC), Color(0xFF00706F)],
+                      ),
                     ),
-                  ),
-                  child: Text(
-                    "Close Gym Access",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
+                    child: Text(
+                      "Close Gym Access",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-            SizedBox(height: 20),
-          ],
+              SizedBox(height: 20),
+            ],
+          ),
         ),
       ),
     );
