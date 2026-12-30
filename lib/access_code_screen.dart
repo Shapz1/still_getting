@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:screen_brightness/screen_brightness.dart';
+import 'package:still_getting/app_colors.dart';
 import 'package:still_getting/how_to_use_screen.dart';
 
 class AccessCodeScreen extends StatefulWidget {
@@ -76,7 +77,7 @@ class _AccessCodeScreenState extends State<AccessCodeScreen> {
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: QrImageView(data: code, size: 250),
+                child: QrImageView(data: code, size: 220),
               ),
               SizedBox(height: 24),
 
@@ -88,12 +89,12 @@ class _AccessCodeScreenState extends State<AccessCodeScreen> {
                   child: LinearProgressIndicator(
                     value: progress,
                     minHeight: 6,
-                    color: Colors.teal,
-                    backgroundColor: Colors.teal.shade100,
+                    color: AppColors.accent,
+                    backgroundColor: AppColors.pillLight,
                   ),
                 ),
               ),
-              SizedBox(height: 40),
+              SizedBox(height: 24),
 
               // Title and subtitle
               Text(
@@ -102,13 +103,18 @@ class _AccessCodeScreenState extends State<AccessCodeScreen> {
               ),
               SizedBox(height: 8),
               Text(
-                "Use the above code to enter the gym ",
+                "Use the above code to enter the gym",
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 20),
 
               // How to use button
               OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  side: BorderSide(
+                    color: AppColors.accent
+                  ),
+                ),
                 onPressed: () {
                   setState(() {
                     showPin = false;
@@ -126,7 +132,9 @@ class _AccessCodeScreenState extends State<AccessCodeScreen> {
                   ),
                 ),
               ),
-
+              SizedBox(
+                height: 24,
+              ),
               Spacer(),
 
               // PIN reminder
@@ -147,12 +155,12 @@ class _AccessCodeScreenState extends State<AccessCodeScreen> {
                           padding: EdgeInsets.symmetric(vertical: 16),
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            color: Colors.teal.shade100,
+                            color: AppColors.pillLight,
                             borderRadius: BorderRadius.circular(30),
                           ),
                           child: Text(
                             showPin ? "34879265" : "* * * * * * * *",
-                            style: TextStyle(color: Colors.teal, fontSize: 20),
+                            style: TextStyle(color: AppColors.barSoft, fontSize: 20),
                           ),
                         ),
                       ),
@@ -177,7 +185,7 @@ class _AccessCodeScreenState extends State<AccessCodeScreen> {
                   ],
                 ),
               ),
-              SizedBox(height: 40),
+              SizedBox(height: 24),
 
               // Close Gym Access button
               Padding(
@@ -191,7 +199,7 @@ class _AccessCodeScreenState extends State<AccessCodeScreen> {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(32),
                       gradient: LinearGradient(
-                        colors: [Color(0xFF5ED6DC), Color(0xFF00706F)],
+                        colors: [AppColors.accent, AppColors.bgBottom],
                       ),
                     ),
                     child: Text(

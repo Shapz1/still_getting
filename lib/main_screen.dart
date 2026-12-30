@@ -1,4 +1,6 @@
+import 'package:still_getting/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:still_getting/account_screen.dart';
 import 'package:still_getting/still_getting/home_screen.dart';
 
 class MainScreen extends StatefulWidget {
@@ -19,8 +21,7 @@ class _MainScreenState extends State<MainScreen> {
     Text("PT")),
     Center(child:
     Text("Workouts")),
-    Center(child:
-    Text("Account")),
+    AccountScreen(),
   ];
   @override
   Widget build(BuildContext context) {
@@ -33,7 +34,7 @@ class _MainScreenState extends State<MainScreen> {
         decoration: BoxDecoration(
           border: Border(
             top: BorderSide(
-              color: Colors.grey.shade300,
+              color: AppColors.cardBorder,
               width: 1,
             ),
           ),
@@ -46,28 +47,36 @@ class _MainScreenState extends State<MainScreen> {
             });
         },
           type: BottomNavigationBarType.fixed,
-          backgroundColor: Colors.white,
-          selectedItemColor: Colors.teal,
-          unselectedItemColor: Colors.grey,
+          backgroundColor: AppColors.bgBottom,
+          selectedItemColor: AppColors.accent,
+          unselectedItemColor: AppColors.textSoft,
+          elevation: 0,
+          selectedFontSize: 10,
+          unselectedFontSize: 10,
           items: [
             BottomNavigationBarItem(
-              icon: Icon(Icons.sentiment_satisfied_alt),
-              label: "YOU",
+              icon: Icon(Icons.home_outlined),
+              activeIcon: Icon(Icons.home),
+              label: "HOME",
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.menu_book_outlined),
+              icon: Icon(Icons.calendar_today_outlined),
+              activeIcon: Icon(Icons.calendar_today),
               label: "BOOKINGS",
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.people_outline),
+              activeIcon: Icon(Icons.people),
               label: "PT",
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.fitness_center),
+              icon: Icon(Icons.fitness_center_outlined),
+              activeIcon: Icon(Icons.fitness_center),
               label: "WORKOUTS",
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.account_circle_outlined),
+              icon: Icon(Icons.person_outline),
+              activeIcon: Icon(Icons.person),
               label: "ACCOUNT",
             ),
           ],

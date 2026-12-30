@@ -1,3 +1,4 @@
+import 'package:still_getting/app_colors.dart';
 import 'package:flutter/services.dart';
 import 'package:still_getting/inbox_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -47,6 +48,19 @@ class _HomeScreenState extends State<HomeScreen> {
 
   // HOW MANY PEOPLE ARE IN THE GYM RIGHT NOW
   int liveCount = 10;
+
+  // THE MEMBER'S NAME
+  String userName = "Shedrach";
+
+  // TODO: GET REAL NAME FROM MEMBER'S ACCOUNT
+
+  // GOOD MORNING / AFTERNOON / EVENING
+  String greeting() {
+    int hour = DateTime.now().hour;
+    if (hour < 12) return "Good morning";
+    if (hour < 17) return "Good afternoon";
+    return "Good evening";
+  }
 
   // TO DO: GET THE REAL LIVE COUNT FROM THE SERVER (DOOR SCANNER CHECK-INS)
 
@@ -439,7 +453,7 @@ class _HomeScreenState extends State<HomeScreen> {
   };
 
   // TODO: REPLACE WITH REAL BUSY-TIME DATA FOR EACH GYM BRANCH FROM THE SERVER
- // GYM INFORMATION FOR EACH BRANCH
+  // GYM INFORMATION FOR EACH BRANCH
   Map<String, Map<String, String>> gymInfo = {
     "Shapz Fitness Arena Eket": {
       "hours": "24 hours/day, 7 days a week",
@@ -457,6 +471,7 @@ class _HomeScreenState extends State<HomeScreen> {
       "phone": "Coming soon",
     },
   };
+
   // TODO: PUT THE REAL ADDRESS AND PHONE FOR EACH BRANCH WHEN READY
 
   @override
@@ -477,500 +492,556 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    List<int> bars = gymBusyTimes[myGym]?[selectedDay] ?? [];
+    int nowSlot = DateTime.now().hour - 6;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: SystemUiOverlayStyle.light,
       child: DefaultTabController(
         length: 2,
         child: Scaffold(
-          body: SafeArea(
-            child: Column(
-              children: [
-                Container(
-                  height: 80,
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [Colors.green, Colors.purple],
-                    ),
-                    border: Border(
-                      bottom: BorderSide(color: Colors.black, width: 5),
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Container(height: 20, width: 30),
-                      Image.asset(
-                        height: 70,
-                        width: 70,
-                        "assets/images/royal-lion-fitness-logo-latest-gym-branding-trends-vector.jpg",
-                      ),
-                      GestureDetector(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => InboxScreen(),
-                            ),
-                          );
-                        },
-                        child: Container(
-                          padding: EdgeInsets.all(8),
-                          margin: EdgeInsets.only(right: 12),
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(color: Colors.white, width: 1),
-                          ),
-                          child: Icon(
-                            Icons.mail,
-                            size: 20,
-                            color: Colors.white,
+          body: Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [AppColors.bgTop, AppColors.bgBottom],
+              ),
+            ),
+            child: SafeArea(
+              child: Column(
+                children: [
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(20, 12, 12, 8),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                greeting(),
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: AppColors.textSoft,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              Text(
+                                userName,
+                                style: TextStyle(
+                                  fontSize: 28,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              SizedBox(height: 2),
+                              Text(
+                                "Welcome to Shapz Fitness Arena.",
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  color: Colors.white70,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              Text(
+                                " Stay jacked 💪",
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  color: AppColors.accent,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-                Container(
-                  height: 48,
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [Colors.green, Colors.purple],
-                    ),
-                  ),
-                  child: TabBar(
-                    dividerColor: Colors.black,
-                    labelColor: Colors.white,
-                    unselectedLabelColor: Colors.white70,
-                    indicatorSize: TabBarIndicatorSize.tab,
-                    indicator: UnderlineTabIndicator(
-                      borderSide: BorderSide(color: Colors.black, width: 7),
-                    ),
-                    tabs: [
-                      Tab(text: "Feed"),
-                      Tab(text: "Activity"),
-                    ],
-                  ),
-                ),
-                Expanded(
-                  //Expanded
-                  child: TabBarView(
-                    physics: NeverScrollableScrollPhysics(),
-                    children: [
-                      SingleChildScrollView(
-                        child: Column(
-                          children: [
-                            Image.asset(
-                              height: 200,
-                              width: double.infinity,
-                              "assets/images/images.jpeg",
-                              fit: BoxFit.cover,
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => InboxScreen(),
+                              ),
+                            );
+                          },
+                          child: Container(
+                            padding: EdgeInsets.all(8),
+                            margin: EdgeInsets.only(right: 12),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(color: Colors.white, width: 1),
                             ),
-                            SizedBox(height: 16),
-                            GestureDetector(
-                              onTap: () {
-                                setState(() {
-                                  showCode = false;
-                                });
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => AccessCodeScreen(),
+                            child: Icon(
+                              Icons.mail,
+                              size: 20,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    height: 48,
+                    width: double.infinity,
+                    child: TabBar(
+                      dividerColor: AppColors.cardBorder,
+                      labelColor: Colors.white,
+                      unselectedLabelColor: Colors.white70,
+                      indicatorSize: TabBarIndicatorSize.tab,
+                      indicator: UnderlineTabIndicator(
+                        borderSide: BorderSide(
+                          color: AppColors.accent,
+                          width: 3,
+                        ),
+                      ),
+                      tabs: [
+                        Tab(text: "Feed"),
+                        Tab(text: "Activity"),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    //Expanded
+                    child: TabBarView(
+                      physics: NeverScrollableScrollPhysics(),
+                      children: [
+                        SingleChildScrollView(
+                          child: Column(
+                            children: [
+                              Image.asset(
+                                height: 200,
+                                width: double.infinity,
+                                "assets/images/images.jpeg",
+                                fit: BoxFit.cover,
+                              ),
+                              SizedBox(height: 16),
+                              GestureDetector(
+                                onTap: () {
+                                  setState(() {
+                                    showCode = false;
+                                  });
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => AccessCodeScreen(),
+                                    ),
+                                  );
+                                },
+                                child: Container(
+                                  margin: EdgeInsets.symmetric(horizontal: 16),
+                                  padding: EdgeInsets.all(20),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.card,
+                                    border: Border.all(
+                                      color: AppColors.cardBorder,
+                                    ),
+                                    borderRadius: BorderRadius.circular(16),
                                   ),
-                                );
-                              },
-                              child: Container(
+                                  child: Column(
+                                    children: [
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text(
+                                            "YOUR GYM ACCESS CODE",
+                                            style: TextStyle(
+                                              color: AppColors.accent,
+                                              fontWeight: FontWeight.normal,
+                                            ),
+                                          ),
+                                          Text(
+                                            "Tap to enlarge",
+                                            style: TextStyle(
+                                              color: AppColors.accent,
+                                              fontWeight: FontWeight.normal,
+                                              fontStyle: FontStyle.normal,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      SizedBox(height: 20),
+                                      // QR CODE SECTION=====
+                                      QrImageView(
+                                        data: "SHAPZ-MEMBER-12345",
+                                        size: 150,
+                                        backgroundColor: Colors.white,
+                                      ),
+                                      SizedBox(height: 16),
+                                      GestureDetector(
+                                        behavior: HitTestBehavior.opaque,
+                                        onTap: () {
+                                          setState(() {
+                                            isBright = !isBright;
+                                          });
+                                          if (isBright) {
+                                            ScreenBrightness.instance
+                                                .setApplicationScreenBrightness(
+                                                  1.0,
+                                                );
+                                          } else {
+                                            ScreenBrightness.instance
+                                                .resetApplicationScreenBrightness();
+                                          }
+                                        },
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            Icon(
+                                              isBright
+                                                  ? Icons.dark_mode_outlined
+                                                  : Icons.light_mode_outlined,
+                                              color: Colors.white70,
+                                            ),
+                                            SizedBox(width: 6),
+                                            Text(
+                                              isBright ? "Tap to Darken" : "Tap to brighten for scanning",
+                                              style: TextStyle(
+                                                color: Colors.white70,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      SizedBox(height: 16),
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: GestureDetector(
+                                              onTap: () {
+                                                setState(() {
+                                                  showCode = !showCode;
+                                                });
+                                              },
+                                              child: Container(
+                                                padding: EdgeInsets.symmetric(
+                                                  vertical: 5,
+                                                ),
+                                                alignment: Alignment.center,
+                                                decoration: BoxDecoration(
+                                                  color: AppColors.cardBorder,
+                                                  borderRadius:
+                                                      BorderRadius.circular(30),
+                                                ),
+                                                child: Text(
+                                                  showCode
+                                                      ? "34879265"
+                                                      : "* * * * * * * * * * *",
+                                                  style: TextStyle(
+                                                    color: Colors.white,
+                                                    fontSize: 20,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          SizedBox(width: 4),
+                                          IconButton(
+                                            constraints: BoxConstraints(),
+                                            onPressed: () {
+                                              setState(() {
+                                                showCode = !showCode;
+                                              });
+                                            },
+                                            icon: Icon(
+                                              showCode
+                                                  ? Icons
+                                                        .visibility_off_outlined
+                                                  : Icons.visibility_outlined,
+                                              color: Colors.white70,
+                                              size: 15,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              // ===== THE GYM CARD =====
+                              SizedBox(height: 16),
+                              GestureDetector(
+                                onTap: () async {
+                                  final result = await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => SelectGymScreen(
+                                        homeGym: homeGym,
+                                        currentGym: myGym,
+                                      ),
+                                    ),
+                                  );
+                                  if (result != null) {
+                                    setState(() {
+                                      myGym = result;
+                                    });
+                                    final prefs =
+                                        await SharedPreferences.getInstance();
+                                    await prefs.setString("myGym", myGym);
+                                  }
+                                },
+                                child: Container(
+                                  margin: EdgeInsets.symmetric(horizontal: 16),
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 20,
+                                    vertical: 24,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.card,
+                                    border: Border.all(
+                                      color: AppColors.cardBorder,
+                                    ),
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        myGym,
+                                        style: TextStyle(
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                      Icon(
+                                        Icons.fitness_center,
+                                        color: AppColors.accent,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              SizedBox(height: 16),
+                              // ===== PLAN YOUR GYM VISIT HERE =====
+                              Container(
                                 margin: EdgeInsets.symmetric(horizontal: 16),
                                 padding: EdgeInsets.all(20),
                                 decoration: BoxDecoration(
-                                  color: Colors.white,
+                                  color: AppColors.card,
+                                  border: Border.all(
+                                    color: AppColors.cardBorder,
+                                  ),
                                   borderRadius: BorderRadius.circular(16),
                                 ),
                                 child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Plan your visit",
+                                      style: TextStyle(
+                                        fontSize: 22,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                    SizedBox(height: 12),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text(
+                                          selectedDay == today
+                                              ? "Today"
+                                              : selectedDay,
+                                          style: TextStyle(
+                                            fontSize: 16,
+                                            color: AppColors.textSoft,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                        if (selectedDay == today)
+                                          Text(
+                                            liveCount <= 10
+                                                ? "Live: 10 or fewer"
+                                                : "Live: $liveCount",
+                                            style: TextStyle(
+                                              fontSize: 18,
+                                              color: AppColors.accent,
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                                    SizedBox(height: 12),
+                                    Divider(
+                                      height: 1,
+                                      color: AppColors.cardBorder,
+                                    ),
+                                    SizedBox(height: 30),
+                                    // THE BAR
+                                    SizedBox(
+                                      height: 120,
+                                      child: Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.end,
+                                        children: [
+                                          for (int i = 0; i < bars.length; i++)
+                                            Expanded(
+                                              child: Container(
+                                                height: bars[i].toDouble(),
+                                                margin: EdgeInsets.symmetric(
+                                                  horizontal: 2,
+                                                ),
+                                                color:
+                                                    selectedDay == today &&
+                                                        i == nowSlot
+                                                    ? Colors.white
+                                                    : AppColors.barSoft,
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                    ),
+                                    SizedBox(height: 8),
+                                    Row(
+                                      children: [
+                                        for (int i = 0; i < 16; i++)
+                                          Expanded(
+                                            child: i % 3 == 0
+                                                ? RotatedBox(
+                                                    quarterTurns: 1,
+                                                    child: Text(
+                                                      [
+                                                        "6am",
+                                                        "9am",
+                                                        "12pm",
+                                                        "3pm",
+                                                        "6pm",
+                                                        "9pm",
+                                                      ][i ~/ 3],
+                                                      style: TextStyle(
+                                                        fontSize: 12,
+                                                        color:
+                                                            AppColors.textSoft,
+                                                      ),
+                                                    ),
+                                                  )
+                                                : SizedBox(),
+                                          ),
+                                      ],
+                                    ),
+                                    SizedBox(height: 20),
+                                    SingleChildScrollView(
+                                      scrollDirection: Axis.horizontal,
+                                      child: Row(
+                                        children: [
+                                          for (String day in days)
+                                            GestureDetector(
+                                              onTap: () {
+                                                setState(() {
+                                                  selectedDay = day;
+                                                });
+                                              },
+                                              child: Container(
+                                                margin: EdgeInsets.only(
+                                                  right: 9,
+                                                ),
+                                                padding: EdgeInsets.symmetric(
+                                                  horizontal: 12,
+                                                  vertical: 12,
+                                                ),
+                                                decoration: BoxDecoration(
+                                                  color: selectedDay == day
+                                                      ? AppColors.accent
+                                                      : Colors.transparent,
+                                                  border: Border.all(
+                                                    color: AppColors.cardBorder,
+                                                    width: 1.5,
+                                                  ),
+                                                  borderRadius:
+                                                      BorderRadius.circular(30),
+                                                ),
+                                                child: Text(
+                                                  day,
+                                                  style: TextStyle(
+                                                    fontSize: 12,
+                                                    fontWeight: FontWeight.bold,
+                                                    color: Colors.white,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(height: 16),
+                              //===== GYM INFORMATION =====
+                              Container(
+                                width: double.infinity,
+                                margin: EdgeInsets.symmetric(horizontal: 16),
+                                padding: EdgeInsets.all(20),
+                                decoration: BoxDecoration(
+                                  color: AppColors.card,
+                                  border: Border.all(
+                                    color: AppColors.cardBorder,
+                                  ),
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Row(
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
-                                          "YOUR GYM ACCESS CODE",
+                                          "Gym Information",
                                           style: TextStyle(
-                                            color: Colors.teal,
-                                            fontWeight: FontWeight.normal,
+                                            fontSize: 22,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.white,
                                           ),
                                         ),
-                                        Text(
-                                          "Tap to enlarge",
-                                          style: TextStyle(
-                                            color: Colors.teal,
-                                            fontWeight: FontWeight.normal,
-                                            fontStyle: FontStyle.normal,
-                                          ),
+                                        Icon(
+                                          Icons.info_outline,
+                                          color: AppColors.accent,
                                         ),
                                       ],
                                     ),
                                     SizedBox(height: 20),
-                                    // QR CODE SECTION=====
-                                    QrImageView(
-                                      data: "SHAPZ-MEMBER-12345",
-                                      size: 150,
-                                    ),
-                                    SizedBox(height: 16),
-                                    GestureDetector(
-                                      behavior: HitTestBehavior.opaque,
-                                      onTap: () {
-                                        setState(() {
-                                          isBright = !isBright;
-                                        });
-                                        if (isBright) {
-                                          ScreenBrightness.instance
-                                              .setApplicationScreenBrightness(
-                                                1.0,
-                                              );
-                                        } else {
-                                          ScreenBrightness.instance
-                                              .resetApplicationScreenBrightness();
-                                        }
-                                      },
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          Icon(
-                                            isBright
-                                                ? Icons.dark_mode_outlined
-                                                : Icons.light_mode_outlined,
-                                          ),
-                                          SizedBox(width: 6),
-                                          Text(
-                                            isBright ? "Tap to Darken" : "Tap to brighten for scanning",
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    SizedBox(height: 16),
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: GestureDetector(
-                                            onTap: () {
-                                              setState(() {
-                                                showCode = !showCode;
-                                              });
-                                            },
-                                            child: Container(
-                                              padding: EdgeInsets.symmetric(
-                                                vertical: 5,
-                                              ),
-                                              alignment: Alignment.center,
-                                              decoration: BoxDecoration(
-                                                color: Colors.teal.shade100,
-                                                borderRadius:
-                                                    BorderRadius.circular(30),
-                                              ),
-                                              child: Text(
-                                                showCode
-                                                    ? "34879265"
-                                                    : "* * * * * * * * * * *",
-                                                style: TextStyle(
-                                                  color: Colors.teal,
-                                                  fontSize: 20,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                        SizedBox(width: 4),
-                                        IconButton(
-                                          constraints: BoxConstraints(),
-                                          onPressed: () {
-                                            setState(() {
-                                              showCode = !showCode;
-                                            });
-                                          },
-                                          icon: Icon(
-                                            showCode
-                                                ? Icons.visibility_off_outlined
-                                                : Icons.visibility_outlined,
-                                            color: Colors.grey,
-                                            size: 15,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            // ===== THE GYM CARD =====
-                            SizedBox(height: 16),
-                            GestureDetector(
-                              onTap: () async {
-                                final result = await Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => SelectGymScreen(
-                                      homeGym: homeGym,
-                                      currentGym: myGym,
-                                    ),
-                                  ),
-                                );
-                                if (result != null) {
-                                  setState(() {
-                                    myGym = result;
-                                  });
-                                  final prefs =
-                                      await SharedPreferences.getInstance();
-                                  await prefs.setString("myGym", myGym);
-                                }
-                              },
-                              child: Container(
-                                margin: EdgeInsets.symmetric(horizontal: 16),
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 20,
-                                  vertical: 24,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
                                     Text(
-                                      myGym,
+                                      "Opening Hours",
                                       style: TextStyle(
-                                        fontSize: 18,
+                                        fontSize: 16,
                                         fontWeight: FontWeight.bold,
+                                        color: Colors.white,
                                       ),
                                     ),
-                                    Icon(
-                                      Icons.fitness_center,
-                                      color: Colors.teal,
+                                    SizedBox(height: 6),
+                                    Text(
+                                      gymInfo[myGym]?["hours"] ?? "",
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        color: AppColors.textSoft,
+                                      ),
                                     ),
                                   ],
                                 ),
                               ),
-                            ),
-                            SizedBox(height: 16),
-                            // ===== PLAN YOUR GYM VISIT HERE =====
-                            Container(
-                              margin: EdgeInsets.symmetric(horizontal: 16),
-                              padding: EdgeInsets.all(20),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "Plan your visit",
-                                    style: TextStyle(
-                                      fontSize: 22,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  SizedBox(height: 12),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        selectedDay == today
-                                            ? "Today"
-                                            : selectedDay,
-                                        style: TextStyle(
-                                          fontSize: 16,
-                                          color: Colors.grey.shade700,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                      if (selectedDay == today)
-                                        Text(
-                                          liveCount <= 10
-                                              ? "Live: 10 or fewer"
-                                              : "Live: $liveCount",
-                                          style: TextStyle(
-                                            fontSize: 18,
-                                            color: Colors.teal,
-                                          ),
-                                        ),
-                                    ],
-                                  ),
-                                  SizedBox(height: 12),
-                                  Divider(
-                                    height: 1,
-                                    color: Colors.grey.shade300,
-                                  ),
-                                  SizedBox(height: 30),
-                                  // THE BAR
-                                  SizedBox(
-                                    height: 120,
-                                    child: Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.end,
-                                      children: [
-                                        for (int busy
-                                            in gymBusyTimes[myGym]?[selectedDay] ??
-                                                [])
-                                          Expanded(
-                                            child: Container(
-                                              height: busy.toDouble(),
-                                              margin: EdgeInsets.symmetric(
-                                                horizontal: 2,
-                                              ),
-                                              color: Color(0xFF00504F),
-                                            ),
-                                          ),
-                                      ],
-                                    ),
-                                  ),
-                                  SizedBox(height: 8),
-                                  Row(
-                                    children: [
-                                      for (int i = 0; i < 16; i++)
-                                        Expanded(
-                                          child: i % 3 == 0
-                                              ? RotatedBox(
-                                                  quarterTurns: 1,
-                                                  child: Text(
-                                                    [
-                                                      "6am",
-                                                      "9am",
-                                                      "12pm",
-                                                      "3pm",
-                                                      "6pm",
-                                                      "9pm",
-                                                    ][i ~/ 3],
-                                                    style: TextStyle(
-                                                      fontSize: 12,
-                                                      color: Colors.grey,
-                                                    ),
-                                                  ),
-                                                )
-                                              : SizedBox(),
-                                        ),
-                                    ],
-                                  ),
-                                  SizedBox(height: 20),
-                                  SingleChildScrollView(
-                                    scrollDirection: Axis.horizontal,
-                                    child: Row(
-                                      children: [
-                                        for (String day in days)
-                                          GestureDetector(
-                                            onTap: () {
-                                              setState(() {
-                                                selectedDay = day;
-                                              });
-                                            },
-                                            child: Container(
-                                              margin: EdgeInsets.only(
-                                                right: 10,
-                                              ),
-                                              padding: EdgeInsets.symmetric(
-                                                horizontal: 5,
-                                                vertical: 12,
-                                              ),
-                                              decoration: BoxDecoration(
-                                                color: selectedDay == day
-                                                    ? Color(0xFFBCE0E3)
-                                                    : Colors.white,
-                                                border: Border.all(
-                                                  color: Colors.grey.shade300,
-                                                  width: 1.5,
-                                                ),
-                                                borderRadius:
-                                                    BorderRadius.circular(30),
-                                              ),
-                                              child: Text(
-                                                day,
-                                                style: TextStyle(
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            SizedBox(
-                              height: 16,
-                            ),
-                            //===== GYM INFORMATION =====
-                            Container(
-                              width: double.infinity,
-                              margin: EdgeInsets.symmetric(horizontal: 16),
-                              padding: EdgeInsets.all(20),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        "Gym Information",
-                                        style: TextStyle(
-                                          fontSize: 22,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                      Icon(
-                                        Icons.info_outline,
-                                        color: Colors.teal,
-                                      ),
-                                    ],
-                                  ),
-                                  SizedBox(
-                                    height: 20
-                                  ),
-                                  Text(
-                                    "Opening Hours",
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    height: 6,
-                                  ),
-                                  Text(
-                                    gymInfo[myGym]?["hours"] ?? "",
-                                    style: TextStyle(
-                                      fontSize: 16
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            SizedBox(
-                              height: 16,
-                            ),
-                          ],
+                              SizedBox(height: 16),
+                            ],
+                          ),
                         ),
-                      ),
-                      // ===== Tab 2: Activity =====
-                      Center(
-                        child: Text(
-                          "Your activity will show here",
-                          style: TextStyle(fontSize: 18, color: Colors.grey),
+                        // ===== Tab 2: Activity =====
+                        Center(
+                          child: Text(
+                            "Your activity will show here",
+                            style: TextStyle(
+                              fontSize: 18,
+                              color: AppColors.textSoft,
+                            ),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

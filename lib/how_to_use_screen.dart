@@ -1,3 +1,4 @@
+import 'package:still_getting/app_colors.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 
@@ -9,13 +10,13 @@ class HowToUseScreen extends StatelessWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        backgroundColor: Colors.grey.shade100,
+        backgroundColor: AppColors.bgTop,
         body: Column(
           children: [
               //==== Dark header ===
             Container(
               width: double.infinity,
-              color: Color(0xFF1E1E1E),
+              color: AppColors.bgTop,
               child: SafeArea(
                   child: Padding(
                       padding: EdgeInsets.fromLTRB(16, 12, 12, 50),
@@ -23,12 +24,12 @@ class HowToUseScreen extends StatelessWidget {
                       children: [
                         Container(
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: AppColors.card,
                             shape: BoxShape.circle,
                           ),
                           child: IconButton(
                             icon: Icon(Icons.arrow_back_ios_new,
-                            color: Colors.black),
+                            color: Colors.white),
                             onPressed: () => Navigator.pop(context),
                           ),
                         ),
@@ -64,6 +65,7 @@ class HowToUseScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
+                        color: Colors.white,
                       ),
                     ),
                     SizedBox(
@@ -74,6 +76,7 @@ class HowToUseScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 16,
                         height: 1.5,
+                        color: Colors.white70,
                       ),
                     ),
                     SizedBox(
@@ -84,6 +87,7 @@ class HowToUseScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 16,
                         height: 1.5,
+                        color: Colors.white70,
                       ),
                     ),
                     SizedBox(
@@ -94,6 +98,7 @@ class HowToUseScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 16,
                         height: 1.5,
+                        color: Colors.white70,
                       ),
                     ),
                     SizedBox(
@@ -104,6 +109,7 @@ class HowToUseScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 16,
                         height: 1.5,
+                        color: Colors.white70,
                       ),
                     ),
                     SizedBox(
@@ -125,7 +131,7 @@ class HowToUseScreen extends StatelessWidget {
                       "Having trouble? Make sure your phone is connected to the internet",
                       style: TextStyle(
                         fontSize: 18,
-                        color: Colors.grey.shade600,
+                        color: AppColors.textSoft,
                         height: 1.5,
                       ),
                     ),
@@ -139,8 +145,8 @@ class HowToUseScreen extends StatelessWidget {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(32),
                         gradient: LinearGradient(
-                            colors: [Color(0xFF5ED6DC),
-                              Color(0xFF00706F)
+                            colors: [AppColors.accent,
+                              AppColors.bgBottom,
                             ],
                         ),
                       ),
